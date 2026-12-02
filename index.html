@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ගිටාර් ෆැමිලි කෝඩ්ස්</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2a1b17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ෆැමිලි කෝඩ්ස්">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+:root{
+  --bg:#dfe6e1; --ink:#17262b; --muted:#4b5f63; --panel:#eef2ef; --line:#b9c6c0;
+  --accent:#0f5c63; --accent-ink:#ffffff;
+  --wood:#2a1b17; --wood-ink:#f1e7dc; --nickel:#cdd3d6; --pearl:#efe9dd; --brass:#e0a458;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f191b; --ink:#e2ece8; --muted:#9db3b0; --panel:#17262a; --line:#2c4247;
+    --accent:#59b6bd; --accent-ink:#0b1517; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f191b; --ink:#e2ece8; --muted:#9db3b0; --panel:#17262a; --line:#2c4247;
+  --accent:#59b6bd; --accent-ink:#0b1517; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Sinhala","Sinhala Sangam MN","Iskoola Pota",sans-serif;line-height:1.55}
+main{max-width:1000px;margin:0 auto;padding:28px 18px 48px}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.lead{margin:0 0 22px;color:var(--muted);max-width:60ch}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px}
+label,.lbl{font-size:.9rem;color:var(--muted);display:block;margin-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+input[type=text]{font:inherit;font-size:1.1rem;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:min(260px,100%)}
+input[type=text]:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;padding:10px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:46px}
+button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.err{color:#b3261e;min-height:1.3em;margin:0;font-size:.95rem}
+:root[data-theme="dark"] .err{color:#ff9a90}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .err{color:#ff9a90}}
+h2{font-size:1.5rem;margin:30px 0 4px}
+.rel{margin:0 0 16px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.card{background:var(--wood);color:var(--wood-ink);border-radius:14px;padding:14px 14px 12px;border:2px solid transparent}
+.card.tonic{border-color:var(--brass)}
+.roman{font-size:1rem;font-weight:700;color:var(--brass)}
+.card h3{margin:0;font-size:2.1rem;line-height:1.1;font-weight:800}
+.fn{margin:2px 0 6px;font-size:.85rem;opacity:.75}
+.card svg{display:block;width:100%;max-width:150px;margin:4px auto}
+.fing{margin:6px 0 0;font-size:1.05rem;font-weight:700;text-align:center;letter-spacing:.08em}
+.notes{margin:2px 0 0;font-size:.9rem;opacity:.8;text-align:center}
+.foot{margin-top:22px;color:var(--muted);font-size:.9rem;max-width:70ch}
+</style>
+</head>
+<body>
+<main>
+  <h1>ෆැමිලි කෝඩ්ස්</h1>
+  <p class="lead">කෝඩ් එකක් තෝරන්න, නැත්නම් ටයිප් කරන්න. ඒකට අදාළ ෆැමිලි කෝඩ්ස් 7 ම ෆ්‍රෙට් ඩයග්‍රෑම් එකත් එක්ක පෙන්නනවා.</p>
+
+  <section class="panel" aria-label="කෝඩ් එක තෝරන්න">
+    <div class="row">
+      <div>
+        <label for="q">ටයිප් කරන්න (උදා: Gm, F#, Bbm, C major)</label>
+        <input id="q" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" value="Gm">
+      </div>
+      <div>
+        <span class="lbl" id="modelbl">ස්වරූපය</span>
+        <div class="seg" role="group" aria-labelledby="modelbl">
+          <button type="button" id="mMajor" aria-pressed="false">මේජර්</button>
+          <button type="button" id="mMinor" aria-pressed="true">මයිනර්</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <span class="lbl" id="rootlbl">මූලික නෝට් එක</span>
+      <div class="chips" id="chips" role="group" aria-labelledby="rootlbl"></div>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+
+  <h2 id="title"></h2>
+  <p class="rel" id="rel"></p>
+  <div class="grid" id="grid" aria-live="polite"></div>
+
+  <p class="foot">ඩයග්‍රෑම් වල පෙන්නන්නේ එක් ෂේප් එකක් විතරයි (E හෝ A බාර් ෂේප්, ඉහළ ෆ්‍රෙට් අඩු එක තෝරනවා). x = නොගහන්න, 0 = open string, රන්වන් තිත = root නෝට් එක. open ෂේප් තියෙන කෝඩ් වලට (D, Am වගේ) ඒවත් පාවිච්චි කරන්න පුළුවන්.</p>
+</main>
+
+<script>
+(function(){
+  var LET=['C','D','E','F','G','A','B'];
+  var NAT=[0,2,4,5,7,9,11];
+  var SCALE={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10]};
+  var ROOTS=['C','C#','Db','D','D#','Eb','E','F','F#','Gb','G','G#','Ab','A','A#','Bb','B'];
+  var ROMAN=['I','II','III','IV','V','VI','VII'];
+  var FN={
+    major:['Tonic','Supertonic','Mediant','Subdominant','Dominant','Submediant','Leading tone'],
+    minor:['Tonic','Supertonic','Mediant','Subdominant','Dominant','Submediant','Subtonic']
+  };
+  var state={root:'G',mode:'minor'};
+
+  var q=document.getElementById('q'), err=document.getElementById('err');
+  var grid=document.getElementById('grid'), chips=document.getElementById('chips');
+  var bMaj=document.getElementById('mMajor'), bMin=document.getElementById('mMinor');
+
+  function mod12(n){return ((n%12)+12)%12;}
+
+  function parseRoot(r){
+    var li=LET.indexOf(r.charAt(0));
+    var acc=r.length>1?(r.charAt(1)==='#'?1:-1):0;
+    return {li:li, pc:mod12(NAT[li]+acc)};
+  }
+  function spell(li,pc){
+    var d=mod12(pc-NAT[li%7]+6)-6;
+    var a={'0':'','1':'♯','2':'♯♯','-1':'♭','-2':'♭♭'}[String(d)];
+    return LET[li%7]+(a===undefined?'?':a);
+  }
+  function pretty(r){return r.charAt(0)+(r.length>1?(r.charAt(1)==='#'?'♯':'♭'):'');}
+
+  function family(rootStr,mode){
+    var r=parseRoot(rootStr), sc=SCALE[mode], notes=[], out=[], i;
+    for(i=0;i<7;i++){ notes.push({li:(r.li+i)%7, pc:mod12(r.pc+sc[i]), name:spell(r.li+i,mod12(r.pc+sc[i]))}); }
+    for(i=0;i<7;i++){
+      var third=mod12(sc[(i+2)%7]-sc[i]), fifth=mod12(sc[(i+4)%7]-sc[i]);
+      var qual=(third===4&&fifth===7)?'maj':(third===3&&fifth===7)?'min':(third===3&&fifth===6)?'dim':'aug';
+      var n=notes[i].name;
+      var label=n+(qual==='min'?'m':qual==='dim'?'dim':qual==='aug'?'aug':'');
+      var rn=ROMAN[i];
+      if(qual==='min') rn=rn.toLowerCase();
+      if(qual==='dim') rn=rn.toLowerCase()+'°';
+      out.push({
+        label:label, roman:rn, fn:FN[mode][i], qual:qual, pc:notes[i].pc,
+        tones:[notes[i].name, notes[(i+2)%7].name, notes[(i+4)%7].name]
+      });
+    }
+    return {chords:out, notes:notes};
+  }
+
+  function shape(pc,qual){
+    var e=mod12(pc-4), a=mod12(pc-9), f;
+    if(qual==='dim'||qual==='aug'){
+      f=a;
+      if(qual==='aug') return {frets:[null,f,f+3,f+2,f+2,null],barre:false,rootIdx:1};
+      return {frets:[null,f,f+1,f+2,f+1,null],barre:false,rootIdx:1};
+    }
+    if(e<=a){
+      f=e;
+      return {frets:(qual==='min'?[0,2,2,0,0,0]:[0,2,2,1,0,0]).map(function(x){return x+f;}),barre:f>0,rootIdx:0};
+    }
+    f=a;
+    return {frets:[null].concat((qual==='min'?[0,2,2,1,0]:[0,2,2,2,0]).map(function(x){return x+f;})),barre:f>0,rootIdx:1};
+  }
+
+  function diagram(s,label){
+    var nz=s.frets.filter(function(f){return f;});
+    var base=(nz.length&&Math.max.apply(null,nz)>5)?Math.min.apply(null,nz):1;
+    var X0=22, ty=24, rh=17, sp=13;
+    function sx(i){return X0+i*sp;}
+    var W=sx(5)+34, H=ty+rh*5+8, svg='', i, r;
+    svg+='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+label+' ෆ්‍රෙට් ඩයග්‍රෑම් එක">';
+    for(r=0;r<=5;r++){
+      var nut=(r===0&&base===1);
+      svg+='<line x1="'+X0+'" x2="'+sx(5)+'" y1="'+(ty+r*rh)+'" y2="'+(ty+r*rh)+'" stroke="var(--nickel)" stroke-width="'+(nut?3:1)+'" opacity="'+(nut?1:.4)+'"/>';
+    }
+    for(i=0;i<6;i++){
+      svg+='<line x1="'+sx(i)+'" x2="'+sx(i)+'" y1="'+ty+'" y2="'+(ty+rh*5)+'" stroke="var(--nickel)" stroke-width="'+(1+(5-i)*0.25)+'" opacity=".8"/>';
+    }
+    if(s.barre){
+      var bf=Math.min.apply(null,nz), idx=[];
+      s.frets.forEach(function(f,k){ if(f===bf) idx.push(k); });
+      var x1=sx(Math.min.apply(null,idx))-5, x2=sx(Math.max.apply(null,idx))+5;
+      var by=ty+(bf-base)*rh+rh/2-5;
+      svg+='<rect x="'+x1+'" y="'+by+'" width="'+(x2-x1)+'" height="10" rx="5" fill="var(--pearl)" opacity=".85"/>';
+    }
+    s.frets.forEach(function(f,k){
+      var isRoot=(k===s.rootIdx);
+      if(f===null){
+        svg+='<text x="'+sx(k)+'" y="'+(ty-8)+'" text-anchor="middle" font-size="11" fill="var(--nickel)">×</text>';
+      }else if(f===0){
+        svg+='<circle cx="'+sx(k)+'" cy="'+(ty-10)+'" r="3.5" fill="none" stroke="'+(isRoot?'var(--brass)':'var(--nickel)')+'" stroke-width="1.5"/>';
+      }else{
+        svg+='<circle cx="'+sx(k)+'" cy="'+(ty+(f-base)*rh+rh/2)+'" r="5.5" fill="'+(isRoot?'var(--brass)':'var(--pearl)')+'"/>';
+      }
+    });
+    if(base>1){
+      svg+='<text x="'+(sx(5)+9)+'" y="'+(ty+rh/2+4)+'" font-size="10" fill="var(--nickel)">'+base+'fr</text>';
+    }
+    return svg+'</svg>';
+  }
+
+  function render(){
+    var fam=family(state.root,state.mode);
+    var rootName=fam.notes[0].name;
+    var modeSi=state.mode==='major'?'මේජර්':'මයිනර්';
+    document.getElementById('title').textContent=rootName+(state.mode==='major'?' major':' minor')+' : ෆැමිලි කෝඩ්ස් 7';
+    var relIdx=state.mode==='minor'?2:5;
+    var relName=fam.notes[relIdx].name;
+    document.getElementById('rel').textContent=state.mode==='minor'
+      ? relName+' මේජර් එකටත් මේ කෝඩ්ස් ම තමයි (relative major).'
+      : relName+' මයිනර් එකටත් මේ කෝඩ්ස් ම තමයි (relative minor).';
+    var html='';
+    fam.chords.forEach(function(c,i){
+      var s=shape(c.pc,c.qual);
+      html+='<article class="card'+(i===0?' tonic':'')+'">'
+        +'<div class="roman">'+c.roman+'</div>'
+        +'<h3>'+c.label+'</h3>'
+        +'<p class="fn">'+c.fn+'</p>'
+        +diagram(s,c.label)
+        +'<p class="fing">'+s.frets.map(function(f){return f===null?'x':f;}).join(' ')+'</p>'
+        +'<p class="notes">'+c.tones.join(' ')+'</p>'
+        +'</article>';
+    });
+    grid.innerHTML=html;
+    bMaj.setAttribute('aria-pressed',state.mode==='major');
+    bMin.setAttribute('aria-pressed',state.mode==='minor');
+    Array.prototype.forEach.call(chips.children,function(b){
+      b.setAttribute('aria-pressed',b.getAttribute('data-r')===state.root);
+    });
+  }
+
+  function syncInput(){
+    q.value=state.root+(state.mode==='minor'?'m':'');
+    err.textContent='';
+  }
+
+  function parseInput(v){
+    var m=/^\s*([A-Ga-g])\s*([#♯b♭]?)\s*(.*?)\s*$/.exec(v);
+    if(!m) return null;
+    var acc=m[2]==='#'||m[2]==='♯'?'#':(m[2]==='b'||m[2]==='♭'?'b':'');
+    var rest=m[3], low=rest.toLowerCase(), mode;
+    if(rest==='M'||low===''||low==='maj'||low==='major') mode='major';
+    else if(low==='m'||low==='min'||low==='minor'||low==='mi'||low==='-') mode='minor';
+    else return null;
+    return {root:m[1].toUpperCase()+acc, mode:mode};
+  }
+
+  ROOTS.forEach(function(r){
+    var b=document.createElement('button');
+    b.type='button'; b.textContent=pretty(r); b.setAttribute('data-r',r); b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){ state.root=r; syncInput(); render(); });
+    chips.appendChild(b);
+  });
+  bMaj.addEventListener('click',function(){ state.mode='major'; syncInput(); render(); });
+  bMin.addEventListener('click',function(){ state.mode='minor'; syncInput(); render(); });
+  q.addEventListener('input',function(){
+    if(q.value.trim()===''){ err.textContent=''; return; }
+    var p=parseInput(q.value);
+    if(!p){ err.textContent='හඳුනා ගත්තේ නැහැ. G, Gm, F#m, Bb වගේ ටයිප් කරන්න.'; return; }
+    err.textContent='';
+    state.root=p.root; state.mode=p.mode; render();
+  });
+
+  render();
+})();
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+</script>
+</body>
+</html>

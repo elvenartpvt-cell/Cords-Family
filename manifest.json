@@ -1,0 +1,14 @@
+{
+  "name": "ගිටාර් ෆැමිලි කෝඩ්ස්",
+  "short_name": "ෆැමිලි කෝඩ්ස්",
+  "description": "ඕනෑම කෝඩ් එකක ෆැමිලි කෝඩ්ස් 7 පෙන්නනවා",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#2a1b17",
+  "theme_color": "#2a1b17",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
